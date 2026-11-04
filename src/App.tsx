@@ -129,7 +129,7 @@ function App() {
           <div className="publication-content">
             <div className="publication-group">
               <div className="group-heading">
-                <h3>Accepted papers</h3>
+                <h3>Selected accepted papers</h3>
                 <span>{selectedPapers.length}</span>
               </div>
               <ol className="publication-list">

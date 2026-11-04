@@ -26,16 +26,16 @@ export type PublicationLink = {
 
 export const currentHighlights = [
   {
+    value: '15',
+    label: 'top-tier conference papers across all authorship positions',
+  },
+  {
     value: '08',
-    label: 'first or co-first papers accepted across SIGMOD, ACL, CVPR, EMNLP, and NeurIPS',
+    label: 'CCF-A conference papers as first or co-first author',
   },
   {
     value: 'Top 5%',
     label: 'ACL Main oral result on data analytics agents and structured-unstructured reasoning',
-  },
-  {
-    value: 'CVPR',
-    label: 'Vision-Language Agent Security Challenge award',
   },
   {
     value: '5k+',
@@ -189,17 +189,6 @@ export const publicationIndexes = [
 ]
 
 export const experience = [
-  {
-    org: 'HarnessEvoGym · Recursive Self-Improvement (RSI)',
-    icon: '/project-icons/harnessevogym-icon.svg',
-    role: 'Open-source research contributor',
-    period: '2026 — Present',
-    location: 'Open source',
-    bullets: [
-      'Building an adapter-based, reproducible gym for recursive self-improvement of coding-agent harnesses, with explicit targets, environments, evolution recipes, and trust boundaries.',
-      'Implementing auditable controller loops for mutation leases, diff guards, evaluation, promotion, rollback, and lineage tracking across agent-harness experiments.',
-    ],
-  },
   {
     org: 'ByteDance Volcano Engine · Data Model Team',
     icon: '/brand/bytedance-icon.svg',
