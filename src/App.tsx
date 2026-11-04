@@ -1,5 +1,11 @@
+import { useRef } from 'react'
 import NewsUpdates from './components/NewsUpdates'
 import ScrollList from './components/ScrollList'
+import AnimatedNumber from './components/motion/AnimatedNumber'
+import ParticleField from './components/motion/ParticleField'
+import { useMotionPreference } from './components/motion/useMotionPreference'
+import { usePageMotion } from './components/motion/usePageMotion'
+import './components/motion/motion.css'
 import { newsUpdates } from './content/news'
 import type { PublicationLink } from './content/profile'
 import {
@@ -27,8 +33,13 @@ const hitsBadgeUrl =
   'https://hits.sh/deepthinkingzhouliu.github.io.svg?style=flat-square&label=page%20views&color=8f1d2c&labelColor=262626'
 
 function App() {
+  const pageRef = useRef<HTMLDivElement>(null)
+  const motion = useMotionPreference()
+  usePageMotion(pageRef, motion.enabled)
+
   return (
-    <div className="academic-page">
+    <div ref={pageRef} className={`academic-page${motion.enabled ? ' motion-enabled' : ''}`}>
+      <div className="reading-progress" aria-hidden="true" />
       <header className="site-header">
         <div className="site-container header-inner">
           <a className="site-brand" href="#top" aria-label="Back to homepage">
@@ -44,15 +55,38 @@ function App() {
               <a key={item.href} href={item.href}>{item.label}</a>
             ))}
           </nav>
+          <button
+            className="motion-toggle"
+            type="button"
+            onClick={motion.toggle}
+            aria-pressed={motion.enabled}
+            aria-label="Enable animations"
+            disabled={motion.reduced}
+            title={motion.reduced ? 'Reduced motion follows your device settings' : 'Toggle page animations'}
+          >
+            <span className="motion-toggle-dot" aria-hidden="true" />
+            {motion.enabled ? 'Motion on' : 'Motion off'}
+          </button>
         </div>
       </header>
 
       <main id="top" className="site-container">
         <section className="profile-section" aria-labelledby="profile-name">
+          <div className="hero-atmosphere" aria-hidden="true">
+            <div className="hero-orbit hero-orbit-outer" />
+            <div className="hero-orbit hero-orbit-inner" />
+          </div>
+          <ParticleField enabled={motion.enabled} />
           <div className="profile-main">
             <p className="profile-kicker">{profile.kicker}</p>
-            <h1 id="profile-name">
-              {profile.name}
+            <h1 id="profile-name" aria-label={`${profile.name} ${profile.nameNative}`}>
+              <span className="hero-name" aria-hidden="true">
+                {Array.from(profile.name).map((character, index) => (
+                  <span className="hero-letter" key={index} style={{ animationDelay: `${index * 55}ms` }}>
+                    {character === ' ' ? '\u00a0' : character}
+                  </span>
+                ))}
+              </span>
               <span>{profile.nameNative}</span>
             </h1>
             <p className="profile-headline">{profile.headline}</p>
@@ -111,7 +145,7 @@ function App() {
         <section className="highlight-row" aria-label="Research highlights">
           {currentHighlights.map((highlight) => (
             <article key={highlight.label}>
-              <strong>{highlight.value}</strong>
+              <strong><AnimatedNumber value={highlight.value} enabled={motion.enabled} /></strong>
               <p>{highlight.label}</p>
             </article>
           ))}
@@ -135,7 +169,8 @@ function App() {
               </div>
               <ScrollList as="ol" className="publication-list" label="Selected accepted papers" visibleItems={5}>
                 {selectedPapers.map((paper, index) => (
-                  <li key={paper.title}>
+                  <li key={paper.title} data-spotlight>
+                    <span className="card-spotlight" aria-hidden="true" />
                     <span className="publication-index">{String(index + 1).padStart(2, '0')}</span>
                     <article>
                       <div className="publication-meta">
@@ -160,7 +195,8 @@ function App() {
               </div>
               <ScrollList as="ul" className="preprint-list" label="Recent preprints" visibleItems={3}>
                 {preprints.map((paper) => (
-                  <li key={paper.title}>
+                  <li key={paper.title} data-spotlight>
+                    <span className="card-spotlight" aria-hidden="true" />
                     <article>
                       <div className="publication-meta">
                         <strong>{paper.venue}</strong>
@@ -186,7 +222,8 @@ function App() {
           />
           <div className="project-list">
             {projects.map((project) => (
-              <a key={project.name} href={project.href} target="_blank" rel="noreferrer" className="project-item">
+              <a key={project.name} href={project.href} target="_blank" rel="noreferrer" className="project-item" data-spotlight>
+                <span className="card-spotlight" aria-hidden="true" />
                 <span className="project-icon" aria-hidden="true">
                   <img src={project.icon} alt="" loading="lazy" />
                 </span>

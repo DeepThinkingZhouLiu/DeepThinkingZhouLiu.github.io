@@ -1,0 +1,302 @@
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.61rem;
+  cursor: pointer;
+}
+
+.motion-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.motion-toggle:disabled {
+  cursor: default;
+}
+
+.motion-toggle-dot {
+  width: 0.35rem;
+  height: 0.35rem;
+  background: var(--quiet);
+}
+
+.motion-toggle[aria-pressed='true'] .motion-toggle-dot {
+  background: var(--accent);
+}
+
+.profile-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.profile-main,
+.profile-facts {
+  position: relative;
+  z-index: 1;
+}
+
+.particle-field,
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-atmosphere {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 84% 32%, rgb(183 122 80 / 0.1), transparent 57%);
+  mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent);
+}
+
+.hero-orbit {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  right: -55px;
+  top: 35px;
+  border: 1px solid rgb(143 29 44 / 0.14);
+  border-radius: 50%;
+}
+
+.hero-orbit::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgb(143 29 44 / 0.07);
+}
+
+.hero-orbit-inner {
+  width: 250px;
+  height: 250px;
+  top: 80px;
+  right: -10px;
+  border-style: dashed;
+  border-color: rgb(160 116 65 / 0.14);
+}
+
+.profile-main h1 > .hero-name {
+  display: inline;
+  margin: 0;
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: inherit;
+  vertical-align: baseline;
+}
+
+.profile-main h1 .hero-letter {
+  display: inline-block;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  vertical-align: baseline;
+}
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #d79457);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+
+.card-spotlight {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  opacity: 0;
+  background: radial-gradient(circle, rgb(184 89 76 / 0.14), rgb(215 166 105 / 0.06) 34%, transparent 70%);
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.publication-list > li,
+.preprint-list > li,
+.news-item,
+.project-item {
+  overflow: hidden;
+}
+
+.motion-enabled .is-spotlit > .card-spotlight {
+  opacity: 1;
+}
+
+.motion-enabled .hero-letter {
+  animation: letter-arrive 780ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.motion-enabled .profile-kicker,
+.motion-enabled .profile-headline,
+.motion-enabled .profile-summary,
+.motion-enabled .profile-collaboration,
+.motion-enabled .profile-advisor,
+.motion-enabled .profile-links {
+  animation: content-arrive 850ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.motion-enabled .profile-headline { animation-delay: 160ms; }
+.motion-enabled .profile-summary { animation-delay: 260ms; }
+.motion-enabled .profile-collaboration { animation-delay: 360ms; }
+.motion-enabled .profile-advisor { animation-delay: 410ms; }
+.motion-enabled .profile-links { animation-delay: 460ms; }
+
+.motion-enabled .hero-orbit-outer {
+  animation: orbit-turn 32s linear infinite;
+}
+
+.motion-enabled .hero-orbit-inner {
+  animation: orbit-turn 24s linear infinite reverse;
+}
+
+.profile-section[data-motion-visible='false'] .hero-orbit {
+  animation-play-state: paused;
+}
+
+.highlight-row strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.motion-enabled .project-icon {
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.motion-enabled .project-item:hover .project-icon {
+  border-color: var(--accent);
+}
+
+.motion-enabled .project-arrow {
+  transition: transform 220ms ease;
+}
+
+.motion-enabled .project-item:hover .project-arrow,
+.motion-enabled .project-item:focus-visible .project-arrow {
+  transform: translate(3px, -3px);
+}
+
+.motion-enabled .site-header nav a,
+.motion-enabled .profile-links a {
+  position: relative;
+}
+
+.motion-enabled .site-header nav a::after,
+.motion-enabled .profile-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 1.1rem;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.motion-enabled .profile-links a::after {
+  bottom: -2px;
+}
+
+.motion-enabled .site-header nav a:hover::after,
+.motion-enabled .profile-links a:hover::after,
+.motion-enabled .profile-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@supports (animation-timeline: scroll()) {
+  .motion-enabled .reading-progress {
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes letter-arrive {
+  from { opacity: 0; transform: translateY(28px) rotate(5deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@keyframes content-arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbit-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes reading-progress {
+  to { transform: scaleX(1); }
+}
+
+@media (max-width: 820px) {
+  .header-inner {
+    position: relative;
+  }
+
+  .motion-toggle {
+    position: absolute;
+    top: 1rem;
+    right: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .profile-main h1 > .hero-name {
+    display: block;
+  }
+
+  .hero-orbit-outer {
+    right: -160px;
+  }
+
+  .hero-orbit-inner {
+    right: -115px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-enabled *,
+  .motion-enabled *::before,
+  .motion-enabled *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .motion-toggle,
+  .particle-field,
+  .hero-atmosphere,
+  .card-spotlight,
+  .reading-progress {
+    display: none;
+  }
+}

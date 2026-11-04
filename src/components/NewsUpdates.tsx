@@ -28,7 +28,8 @@ function NewsUpdates({ items }: { items: NewsUpdate[] }) {
           )
 
           return (
-            <li key={`${item.date}-${item.title}`} className={index === 0 ? 'news-item news-item-latest' : 'news-item'}>
+            <li key={`${item.date}-${item.title}`} className={index === 0 ? 'news-item news-item-latest' : 'news-item'} data-spotlight>
+              <span className="card-spotlight" aria-hidden="true" />
               {item.href ? <a href={item.href}>{content}</a> : <article>{content}</article>}
             </li>
           )
