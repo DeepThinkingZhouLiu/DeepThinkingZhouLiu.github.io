@@ -1,4 +1,5 @@
 import NewsUpdates from './components/NewsUpdates'
+import ScrollList from './components/ScrollList'
 import { newsUpdates } from './content/news'
 import type { PublicationLink } from './content/profile'
 import {
@@ -132,7 +133,7 @@ function App() {
                 <h3>Selected accepted papers</h3>
                 <span>{selectedPapers.length}</span>
               </div>
-              <ol className="publication-list">
+              <ScrollList as="ol" className="publication-list" label="Selected accepted papers" visibleItems={5}>
                 {selectedPapers.map((paper, index) => (
                   <li key={paper.title}>
                     <span className="publication-index">{String(index + 1).padStart(2, '0')}</span>
@@ -149,7 +150,7 @@ function App() {
                     </article>
                   </li>
                 ))}
-              </ol>
+              </ScrollList>
             </div>
 
             <div className="publication-group preprint-group">
@@ -157,7 +158,7 @@ function App() {
                 <h3>Recent preprints</h3>
                 <span>{preprints.length}</span>
               </div>
-              <ul className="preprint-list">
+              <ScrollList as="ul" className="preprint-list" label="Recent preprints" visibleItems={3}>
                 {preprints.map((paper) => (
                   <li key={paper.title}>
                     <article>
@@ -171,7 +172,7 @@ function App() {
                     </article>
                   </li>
                 ))}
-              </ul>
+              </ScrollList>
             </div>
           </div>
         </section>

@@ -1,4 +1,5 @@
 import type { NewsUpdate } from '../content/news'
+import ScrollList from './ScrollList'
 
 function NewsUpdates({ items }: { items: NewsUpdate[] }) {
   return (
@@ -9,7 +10,7 @@ function NewsUpdates({ items }: { items: NewsUpdate[] }) {
         <p>Recent paper decisions, releases, and research awards.</p>
       </div>
 
-      <ol className="news-list" aria-label="Recent academic news">
+      <ScrollList as="ol" className="news-list" label="Recent academic news" visibleItems={4}>
         {items.map((item, index) => {
           const content = (
             <>
@@ -32,7 +33,7 @@ function NewsUpdates({ items }: { items: NewsUpdate[] }) {
             </li>
           )
         })}
-      </ol>
+      </ScrollList>
     </section>
   )
 }

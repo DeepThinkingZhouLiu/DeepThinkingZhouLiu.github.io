@@ -1,0 +1,33 @@
+.scroll-list {
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+.scroll-list:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.scroll-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+.scroll-list::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+}
+
+.scroll-list::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+@media print {
+  .scroll-list {
+    max-height: none !important;
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+}
