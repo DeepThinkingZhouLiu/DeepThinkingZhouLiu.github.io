@@ -27,19 +27,19 @@ export type PublicationLink = {
 export const currentHighlights = [
   {
     value: '17',
-    label: 'top-tier conference papers across all authorship positions',
+    label: 'Top-tier conference papers',
   },
   {
     value: '09',
-    label: 'CCF-A conference papers as first or co-first author',
+    label: 'CCF-A first or co-first author',
   },
   {
     value: 'Top 5%',
-    label: 'ACL Main oral result on data analytics agents and structured-unstructured reasoning',
+    label: 'ACL Main oral · UniDataBench',
   },
   {
     value: '5k+',
-    label: 'combined stars around the OpenDCAI projects I actively contribute to',
+    label: 'GitHub stars · OpenDCAI projects',
   },
 ]
 
@@ -132,7 +132,7 @@ export const selectedPapers = [
   },
   {
     title: 'Slide P2V-Bench: A Cross-Domain Benchmark for Slide-Centric Scientific Paper-to-Presentation Video Generation',
-    role: 'Co-First-author',
+    role: 'Co-first author',
     venue: 'NeurIPS 2026 E&D Track',
     ccf: 'CCF-A',
     distinction: 'Poster · Accepted',

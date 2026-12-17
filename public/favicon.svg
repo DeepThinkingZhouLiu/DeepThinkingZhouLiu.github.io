@@ -1,8 +1,4 @@
-<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="128" height="128" rx="32" fill="#F6F3EE"/>
-  <rect x="10" y="10" width="108" height="108" rx="26" stroke="#D7D0C8" stroke-width="4"/>
-  <path d="M34 42H85" stroke="#567F9D" stroke-width="8" stroke-linecap="round"/>
-  <path d="M39 41V87H84" stroke="#1B2430" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M58 60L84 60" stroke="#1B2430" stroke-width="9" stroke-linecap="round"/>
-  <path d="M58 78L75 78" stroke="#567F9D" stroke-width="8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="5" fill="#982f29"/>
+  <text x="20" y="30" text-anchor="middle" fill="white" font-size="27" font-family="serif">洲</text>
 </svg>
