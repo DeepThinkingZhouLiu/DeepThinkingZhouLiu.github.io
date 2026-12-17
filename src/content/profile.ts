@@ -154,7 +154,21 @@ export const selectedPapers = [
   },
 ]
 
-export const preprints = [
+export const submissionsAndPreprints = [
+  {
+    title: 'Teacher–Student Gaps Are Not Enough: Outcome-Guided On-Policy Distillation for Multi-Turn Autonomous Agents',
+    role: 'Co-first author',
+    venue: 'ICLR 2027',
+    distinction: 'Submission',
+    links: [] satisfies PublicationLink[],
+  },
+  {
+    title: 'Execute–Verify–Commit: Action-level Verification for Long-Horizon Agents',
+    role: 'Co-author',
+    venue: 'ICLR 2027',
+    distinction: 'Submission',
+    links: [] satisfies PublicationLink[],
+  },
   {
     title: 'ExRole: From Team Trajectories to Executable Roles in Multi-Agent Language Models',
     role: 'First author',
