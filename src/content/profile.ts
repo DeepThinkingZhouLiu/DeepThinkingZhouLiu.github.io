@@ -174,16 +174,6 @@ export const selectedPapers = [
 
 export const preprints = [
   {
-    title: 'ExRole: From Team Trajectories to Executable Roles in Multi-Agent Language Models',
-    role: 'First author',
-    venue: 'arXiv 2026',
-    ccf: 'Preprint',
-    distinction: '2026.08',
-    links: [
-      { kind: 'paper', href: 'https://arxiv.org/abs/2608.11949', label: 'arXiv' },
-    ] satisfies PublicationLink[],
-  },
-  {
     title: 'SkillLens: Visual Skill Cards for Retrieval-Augmented GUI Action Prediction and On-Policy Distillation',
     role: 'First author',
     venue: 'arXiv 2026',
