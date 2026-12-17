@@ -26,11 +26,11 @@ export type PublicationLink = {
 
 export const currentHighlights = [
   {
-    value: '15',
+    value: '17',
     label: 'top-tier conference papers across all authorship positions',
   },
   {
-    value: '08',
+    value: '09',
     label: 'CCF-A conference papers as first or co-first author',
   },
   {
@@ -53,6 +53,24 @@ export const focusAreas = [
 ]
 
 export const selectedPapers = [
+  {
+    title: 'Teacher–Student Gaps Are Not Enough: Outcome-Guided On-Policy Distillation for Multi-Turn Autonomous Agents',
+    role: 'Co-first author',
+    venue: 'ICLR 2027',
+    ccf: 'CCF-A',
+    distinction: 'Accepted',
+    projectLead: false,
+    links: [] satisfies PublicationLink[],
+  },
+  {
+    title: 'Execute–Verify–Commit: Action-level Verification for Long-Horizon Agents',
+    role: 'Co-author',
+    venue: 'ICLR 2027',
+    ccf: 'CCF-A',
+    distinction: 'Accepted',
+    projectLead: false,
+    links: [] satisfies PublicationLink[],
+  },
   {
     title: 'DataFlow: An LLM-Driven Framework for Unified Data Preparation and Workflow Automation in the Era of Data-Centric AI',
     role: 'Co-first author',
@@ -154,21 +172,7 @@ export const selectedPapers = [
   },
 ]
 
-export const submissionsAndPreprints = [
-  {
-    title: 'Teacher–Student Gaps Are Not Enough: Outcome-Guided On-Policy Distillation for Multi-Turn Autonomous Agents',
-    role: 'Co-first author',
-    venue: 'ICLR 2027',
-    distinction: 'Submission',
-    links: [] satisfies PublicationLink[],
-  },
-  {
-    title: 'Execute–Verify–Commit: Action-level Verification for Long-Horizon Agents',
-    role: 'Co-author',
-    venue: 'ICLR 2027',
-    distinction: 'Submission',
-    links: [] satisfies PublicationLink[],
-  },
+export const preprints = [
   {
     title: 'ExRole: From Team Trajectories to Executable Roles in Multi-Agent Language Models',
     role: 'First author',

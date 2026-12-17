@@ -13,7 +13,7 @@ import {
   currentHighlights,
   experience,
   focusAreas,
-  submissionsAndPreprints,
+  preprints,
   profile,
   projects,
   publicationIndexes,
@@ -190,11 +190,11 @@ function App() {
 
             <div className="publication-group preprint-group">
               <div className="group-heading">
-                <h3>Submissions and preprints</h3>
-                <span>{submissionsAndPreprints.length}</span>
+                <h3>Recent preprints</h3>
+                <span>{preprints.length}</span>
               </div>
-              <ScrollList as="ul" className="preprint-list" label="Submissions and preprints" visibleItems={3}>
-                {submissionsAndPreprints.map((paper) => (
+              <ScrollList as="ul" className="preprint-list" label="Recent preprints" visibleItems={3}>
+                {preprints.map((paper) => (
                   <li key={paper.title} data-spotlight>
                     <span className="card-spotlight" aria-hidden="true" />
                     <article>

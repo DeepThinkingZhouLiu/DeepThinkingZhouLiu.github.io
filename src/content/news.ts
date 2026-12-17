@@ -10,6 +10,15 @@ export type NewsUpdate = {
 // 最新动态放在最前面，保持首页时间线易于浏览。
 export const newsUpdates: NewsUpdate[] = [
   {
+    date: 'Dec. 2026',
+    title: 'Two papers accepted to ICLR 2027',
+    detail:
+      'I am a co-first author of the paper on outcome-guided on-policy distillation for multi-turn agents and a co-author of Execute–Verify–Commit, a study of action-level verification for long-horizon agents.',
+    count: '2 papers',
+    kind: 'Publication',
+    href: '#papers',
+  },
+  {
     date: 'Sep. 2026',
     title: 'P2V-Bench accepted to NeurIPS 2026',
     detail:
