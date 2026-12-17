@@ -17,7 +17,7 @@ export default function AnimatedNumber({ value, enabled }: { value: string; enab
       observer.disconnect()
       const start = performance.now()
       const update = (now: number) => {
-        const progress = Math.min((now - start) / 1250, 1)
+        const progress = Math.max(0, Math.min((now - start) / 1250, 1))
         const eased = 1 - (1 - progress) ** 4
         const number = (target * eased).toFixed(decimals).padStart(digits, '0')
         element.textContent = value.replace(match[0], number)

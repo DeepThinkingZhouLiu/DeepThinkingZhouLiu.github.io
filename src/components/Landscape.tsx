@@ -24,11 +24,13 @@ function Pagoda() {
 
 export default function Landscape() {
   return <svg className="landscape" viewBox="0 0 600 365" aria-hidden="true">
-    <circle cx="299" cy="113" r="53" fill="#b9342e"/>
-    <g stroke="currentColor" fill="none" strokeWidth="1.4">
-      <path d="M132 119q6 -2 11 2q2 -7 9 -9 M164 95q5 0 8 3q2 -5 8 -6 M110 99q4 0 7 3q1 -5 6 -6"/>
+    <circle className="sun" cx="299" cy="113" r="53" fill="#b9342e"/>
+    <g className="flock" stroke="currentColor" fill="none" strokeWidth="1.6">
+      <g transform="translate(143 121) rotate(-18)"><path d="M-10 -6Q-4 -5 0 0Q4 -5 11 -6"/></g>
+      <g transform="translate(172 98) rotate(-9)"><path d="M-8 -4Q-3 -4 0 0Q3 -4 9 -4"/></g>
+      <g transform="translate(117 102) rotate(-14)"><path d="M-6 -4Q-2 -3 0 0Q2 -3 7 -4"/></g>
     </g>
-    <g fill="none" stroke="currentColor">
+    <g className="distant" fill="none" stroke="currentColor">
       {Array.from({length: 38}, (_, i) =>
         <path key={i} opacity=".44" strokeWidth=".7" d={`M40 ${231+i*.04} Q120 ${233+i} 213 ${157+2*i} T352 ${170+i*2} T586 ${126+i*.1}`}/>
       )}
@@ -38,7 +40,7 @@ export default function Landscape() {
     <g fill="none" stroke="currentColor" strokeWidth=".95">
       {Array.from({length: 57}, (_, i) => <path key={i} d={ridge(i)}/>)}
     </g>
-    <g stroke="var(--accent)" strokeWidth=".85" fill="none">
+    <g className="water" stroke="var(--accent)" strokeWidth=".85" fill="none">
       {Array.from({length: 24}, (_, i) =>
         <path key={i} d={`M30 ${315-i*.1} C170 ${364-i} 295 ${217+5*i} 421 ${266+i*3} S548 ${323-i} 590 ${318-i*.1}`}/>
       )}

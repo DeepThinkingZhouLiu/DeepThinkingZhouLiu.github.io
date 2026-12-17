@@ -8,7 +8,7 @@ export default function ParticleField({ enabled }: { enabled: boolean }) {
 
   useEffect(() => {
     const canvas = ref.current
-    const host = canvas?.closest('section')
+    const host = canvas?.parentElement
     const context = canvas?.getContext('2d')
     if (!canvas || !host || !context) return
 
@@ -50,8 +50,8 @@ export default function ParticleField({ enabled }: { enabled: boolean }) {
           y += dy / (distance || 1) * force * 24
           energy = Math.max(energy, force)
         }
-        const fade = Math.min(1, x / (width * 0.65)) * Math.min(1, y / 65, (height - y) / 65)
-        context.fillStyle = `rgba(143,29,44,${Math.max(0, fade) * (0.14 + energy * 0.52)})`
+        const fade = Math.min(1, x / (width * 0.26)) * Math.min(1, y / 65, (height - y) / 65)
+        context.fillStyle = `rgba(143,29,44,${Math.max(0, fade) * (0.21 + energy * 0.60)})`
         context.beginPath()
         context.arc(x, y, 1 + energy * 1.6, 0, Math.PI * 2)
         context.fill()
@@ -105,8 +105,14 @@ export default function ParticleField({ enabled }: { enabled: boolean }) {
       if (!enabled || event.pointerType === 'touch') return
       const bounds = canvas.getBoundingClientRect()
       pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
+      host.style.setProperty('--pan-x', (pointer.x / bounds.width - .5) * 36 + 'px')
+      host.style.setProperty('--pan-y', (pointer.y / bounds.height - .5) * 24 + 'px')
     }
-    const leave = () => { pointer = null }
+    const leave = () => {
+      pointer = null
+      host.style.removeProperty('--pan-x')
+      host.style.removeProperty('--pan-y')
+    }
     const burst = (event: PointerEvent) => {
       if (!enabled || event.button !== 0) return
       const bounds = canvas.getBoundingClientRect()
@@ -128,6 +134,8 @@ export default function ParticleField({ enabled }: { enabled: boolean }) {
 
     return () => {
       cancelAnimationFrame(frame)
+      leave()
+      delete host.dataset.motionVisible
       resizeObserver.disconnect()
       visibilityObserver.disconnect()
       host.removeEventListener('pointermove', move)

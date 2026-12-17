@@ -1,0 +1,56 @@
+.paper-controls { align-self:start; max-width:275px; padding-right:20px }
+.statuses { margin:24px 0; border-bottom:1px solid var(--rule) }
+.statuses button, .filter-summary, .paper-group h3 {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.statuses button {
+  width:100%; position:relative; padding:10px 12px;
+  color:var(--muted); border-top:1px solid var(--rule);
+}
+.statuses button[aria-pressed=true] {
+  color:var(--accent); font-weight:600; background:#f4ece6; text-decoration:none;
+}
+.statuses button::before {
+  content:''; position:absolute; inset:0 auto 0 0; width:3px;
+  background:var(--accent); transform:scaleY(0);
+}
+.statuses button[aria-pressed=true]::before { transform:scaleY(1) }
+.paper-selects { display:grid; gap:16px; color:var(--muted); font-size:13px }
+.paper-selects select {
+  display:block; width:100%; min-height:40px; padding:6px 4px;
+  border-bottom:1px solid var(--rule); color:var(--ink); font-size:16px; cursor:pointer;
+}
+.filter-summary { min-height:46px; font-size:14px; color:var(--muted) }
+.paper-group + .paper-group { margin-top:52px }
+.paper-group h3 {
+  margin:0 0 24px; padding-bottom:12px; border-bottom:1px solid var(--accent);
+  color:var(--accent); font:600 16px/1.4 Arial,sans-serif;
+}
+.paper-group h4 {
+  font:25px/1.25 var(--serif); margin:6px 0 10px; text-wrap:pretty;
+}
+.motion-enabled .statuses button::before { transition:transform 170ms ease-out }
+.motion-enabled .paper-group { animation:paper-change 300ms ease-out }
+@keyframes paper-change { from { opacity:.45; transform:translateY(8px) } }
+@supports (animation-timeline:view()) {
+  .motion-enabled .paper-group article {
+    animation:paper-arrive linear backwards;
+    animation-timeline:view();
+    animation-range:entry 0% entry 65%;
+  }
+}
+@keyframes paper-arrive { from { opacity:.45; transform:translateY(12px) } }
+@media(min-width:761px) and (min-height:620px) {
+  .paper-controls { position:sticky; top:32px }
+}
+@media(max-width:760px) {
+  .paper-controls { max-width:none; padding:0 }
+  .statuses { display:flex; margin:18px 0 }
+  .statuses button { justify-content:center; padding:10px 4px; gap:6px; font-size:13px }
+  .statuses button:first-child { width:65% }
+  .statuses button::before { inset:auto 0 0; width:100%; height:2px; transform:scaleX(0) }
+  .paper-selects { grid-template-columns:1.3fr 1fr }
+  .paper-group h4 { font-size:22px }
+}

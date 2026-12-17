@@ -12,18 +12,16 @@ export function usePageMotion(ref: RefObject<HTMLDivElement | null>, enabled: bo
         if (!entry.isIntersecting) return
         observer.unobserve(entry.target)
         const animation = entry.target.animate(
-          [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }],
-          { duration: 650, delay: Math.min(index * 65, 260), easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' },
+          [{ opacity: 0.22, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 520, delay: Math.min(index * 55, 165), easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' },
         )
         animations.add(animation)
         animation.finished.then(() => animations.delete(animation)).catch(() => {})
       })
-    }, { threshold: 0.12 })
+    }, { threshold: 0.04 })
 
-    // 只移动内容层，不移动列表条目本身，保持滚动区域的高度计算稳定。
-    root.querySelectorAll(
-      '.section-heading, .profile-facts, .news-copy, .publication-list > li > article, .preprint-list > li > article, .project-item > div, .experience-item > div',
-    ).forEach((element) => observer.observe(element))
+    root.querySelectorAll('.band h2, #updates details, #projects article, #work article, .topics, footer .wrap')
+      .forEach((element) => observer.observe(element))
 
     let frame = 0
     let active: HTMLElement | null = null

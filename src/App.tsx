@@ -1,3 +1,9 @@
+import { useRef } from 'react'
+import AnimatedNumber from './components/motion/AnimatedNumber'
+import ParticleField from './components/motion/ParticleField'
+import { useMotionPreference } from './components/motion/useMotionPreference'
+import { usePageMotion } from './components/motion/usePageMotion'
+import './components/motion/motion.css'
 import Landscape from './components/Landscape'
 import NewsUpdates from './components/NewsUpdates'
 import Publications from './components/Publications'
@@ -35,37 +41,58 @@ function ProfileLinks() {
 }
 
 export default function App() {
+  const root = useRef<HTMLDivElement>(null)
+  const motion = useMotionPreference()
+  usePageMotion(root, motion.enabled)
+
   return (
-    <div id="top">
+    <div id="top" ref={root} className={motion.enabled ? 'motion-enabled' : undefined}>
+      <div className="reading-progress" aria-hidden="true" />
       <header>
         <div className="wrap">
           <a className="brand" href="#top"><span lang="zh">洲</span>{profile.name}</a>
           <nav aria-label="Primary">
             {navItems.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}
           </nav>
+          <button className="motion-toggle" type="button" onClick={motion.toggle}
+            aria-pressed={motion.enabled} aria-label="Page motion" disabled={motion.reduced}
+            title={motion.reduced ? 'Reduced motion follows your device settings' : 'Toggle page motion'}>
+            <span aria-hidden="true"><i/><i/><i/><i/></span>
+            {motion.enabled ? 'Motion on' : 'Motion off'}
+          </button>
         </div>
       </header>
       <main className="wrap">
         <section className="intro">
           <div>
             <p className="eyebrow">Peking University · Beijing</p>
-            <h1>{profile.name} <span lang="zh">{profile.nameNative}</span></h1>
+            <h1 aria-label={profile.navigationTitle}>
+              {Array.from(profile.name, (letter, i) => (
+                <span key={i} aria-hidden="true" className="hero-letter" style={{ animationDelay: i * 55 + 'ms' }}>
+                  {letter === ' ' ? '\u00a0' : letter}
+                </span>
+              ))} <span lang="zh">{profile.nameNative}</span>
+            </h1>
             <p className="bio">I study how AI agents learn from feedback, use tools and improve their own workflows.</p>
             <p className="affiliation">I’m a PhD student in Data Science and Engineering, advised by <a href={profile.advisor.href}>{profile.advisor.name}</a>. I also work on agent training at ByteDance Volcano Engine.</p>
             <ProfileLinks />
           </div>
-          <Landscape />
+          <div className="scene">
+            {motion.enabled && <ParticleField enabled />}
+            <Landscape />
+          </div>
         </section>
         <div className="stats">
-          {currentHighlights.map(item => <div key={item.label}><strong>{item.value}</strong>{item.label}</div>)}
+          {currentHighlights.map(item => <div key={item.label}><strong><AnimatedNumber value={item.value} enabled={motion.enabled} /></strong>{item.label}</div>)}
         </div>
         <NewsUpdates items={newsUpdates} />
         <Publications />
         <section id="projects" className="band">
           <h2>Open source</h2>
           <div>
-            {projects.map(project => <article key={project.name}>
-              <h3><img src={project.icon} alt="" loading="lazy"/><a href={project.href} target="_blank" rel="noreferrer">{project.name} ↗</a></h3>
+            {projects.map(project => <article key={project.name} data-spotlight>
+              <span className="card-spotlight" aria-hidden="true" />
+              <h3><img className="project-icon" src={project.icon} alt="" loading="lazy"/><a href={project.href} target="_blank" rel="noreferrer">{project.name} ↗</a></h3>
               <p>{project.summary}</p>
               <div className="meta">{project.stack} · ★ {project.stars}</div>
               {project.details && <details><summary>Technical details</summary>

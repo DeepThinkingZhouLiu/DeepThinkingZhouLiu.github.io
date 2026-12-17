@@ -56,6 +56,7 @@ export const selectedPapers = [
   {
     title: 'Teacher–Student Gaps Are Not Enough: Outcome-Guided On-Policy Distillation for Multi-Turn Autonomous Agents',
     role: 'Co-first author',
+    year: 2027,
     venue: 'ICLR 2027',
     ccf: 'CCF-A',
     distinction: 'Accepted',
@@ -65,6 +66,7 @@ export const selectedPapers = [
   {
     title: 'Execute–Verify–Commit: Action-level Verification for Long-Horizon Agents',
     role: 'Co-author',
+    year: 2027,
     venue: 'ICLR 2027',
     ccf: 'CCF-A',
     distinction: 'Accepted',
@@ -74,6 +76,7 @@ export const selectedPapers = [
   {
     title: 'DataFlow: An LLM-Driven Framework for Unified Data Preparation and Workflow Automation in the Era of Data-Centric AI',
     role: 'Co-first author',
+    year: 2027,
     venue: 'SIGMOD 2027',
     ccf: 'CCF-A',
     distinction: 'Accepted',
@@ -87,6 +90,7 @@ export const selectedPapers = [
   {
     title: 'UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data',
     role: 'Co-first author',
+    year: 2026,
     venue: 'ACL 2026 Main Conference',
     ccf: 'CCF-A',
     distinction: 'Oral · Top 5%',
@@ -98,6 +102,7 @@ export const selectedPapers = [
   {
     title: 'Paper2SysArch: Structure-Constrained System Architecture Generation from Scientific Papers',
     role: 'Co-first author',
+    year: 2026,
     venue: 'CVPR 2026',
     ccf: 'CCF-A',
     distinction: 'Accepted',
@@ -110,6 +115,7 @@ export const selectedPapers = [
   {
     title: 'SciFlow-Bench: Evaluating Structure-Aware Scientific Diagram Generation via Inverse Parsing',
     role: 'Project leader',
+    year: 2026,
     venue: 'ACL 2026 Main Conference',
     ccf: 'CCF-A',
     distinction: 'Accepted',
@@ -122,6 +128,7 @@ export const selectedPapers = [
   {
     title: 'Source-Grounded Semantic Reinforcement Learning for Low-Resource Target-Language Generation',
     role: 'Co-first author',
+    year: 2026,
     venue: 'EMNLP 2026 Main Conference',
     ccf: 'CCF-B',
     distinction: 'Accepted',
@@ -133,6 +140,7 @@ export const selectedPapers = [
   {
     title: 'Slide P2V-Bench: A Cross-Domain Benchmark for Slide-Centric Scientific Paper-to-Presentation Video Generation',
     role: 'Co-first author',
+    year: 2026,
     venue: 'NeurIPS 2026 E&D Track',
     ccf: 'CCF-A',
     distinction: 'Poster · Accepted',
@@ -142,6 +150,7 @@ export const selectedPapers = [
   {
     title: 'InsightBenchMaker: Towards Generating Evolving and High-Fidelity Benchmarks for Data-Analysis Agents',
     role: 'First author',
+    year: 2026,
     venue: 'ACL 2026 Findings',
     ccf: 'CCF-A',
     distinction: 'Accepted',
@@ -151,6 +160,7 @@ export const selectedPapers = [
   {
     title: 'DataCross: A Unified Benchmark and Agent Framework for Cross-Modal Heterogeneous Data Analysis',
     role: 'Co-first author',
+    year: 2026,
     venue: 'EMNLP 2026 Findings',
     ccf: 'CCF-B',
     distinction: 'Accepted',
@@ -162,6 +172,7 @@ export const selectedPapers = [
   {
     title: 'Reinforcement Learning with Semantic Rewards Enables Low-Resource Language Expansion without Alignment Tax',
     role: 'Co-first author',
+    year: 2026,
     venue: 'ACL 2026 Findings',
     ccf: 'CCF-A',
     distinction: 'Accepted',
@@ -176,6 +187,7 @@ export const preprints = [
   {
     title: 'SkillLens: Visual Skill Cards for Retrieval-Augmented GUI Action Prediction and On-Policy Distillation',
     role: 'First author',
+    year: 2026,
     venue: 'arXiv 2026',
     ccf: 'Preprint',
     distinction: '2026.08',
